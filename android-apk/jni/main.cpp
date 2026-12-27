@@ -3,6 +3,8 @@
 #include <android/native_window.h>
 #include <android/log.h>
 #include <vulkan/vulkan.h>
+#include <cstring>
+#include <vector>
 
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, "TLOU", __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, "TLOU", __VA_ARGS__)
@@ -36,8 +38,8 @@ static bool has_instance_extension(const char* wanted) {
         return false;
     }
 
-    VkExtensionProperties extensions[4096]{};
-    result = vkEnumerateInstanceExtensionProperties(nullptr, &count, extensions);
+    std::vector<VkExtensionProperties> extensions(count);
+    result = vkEnumerateInstanceExtensionProperties(nullptr, &count, extensions.data());
     if (result != VK_SUCCESS) {
         LOGE("Leitura de extensoes falhou: %d", result);
         return false;
