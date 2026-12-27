@@ -1,0 +1,41 @@
+# Build outputs
+build/
+build-*/
+cmake-build-*/
+out/
+staging/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.class
+*.jar
+
+# Android packages and signatures
+*.apk
+*.aab
+*.apks
+*.idsig
+*.keystore
+*.jks
+*.p12
+
+# Secrets and protected game data
+*.pem
+*.key
+*.rap
+*.rif
+*.iso
+*.pkg
+EBOOT.BIN
+PS3_GAME/
+PS3_UPDATE/
+dev_flash/
+firmware/
+
+# Local tooling
+.DS_Store
+.idea/
+.vscode/
